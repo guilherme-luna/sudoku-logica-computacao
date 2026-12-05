@@ -10,10 +10,8 @@ SOLVED_COLOR = "#1565c0"
 
 
 class SudokuApp:
-    def __init__(self, root: tk.Tk) -> None:
-        root.title("Sudoku SAT")
-        root.resizable(False, False)
-
+    # root pode ser a janela (gui.py) ou um Frame (apresentacao.py)
+    def __init__(self, root: tk.Misc) -> None:
         grid = tk.Frame(root, bg="black", padx=2, pady=2)
         grid.pack(padx=12, pady=12)
         only_digit = (root.register(self._is_valid_key), "%P")
@@ -78,5 +76,7 @@ class SudokuApp:
 
 def run() -> None:
     root = tk.Tk()
+    root.title("Sudoku SAT")
+    root.resizable(False, False)
     SudokuApp(root)
     root.mainloop()
