@@ -37,6 +37,7 @@ class SudokuApp:
             ("Resolver", self.on_solve),
             ("Enunciado", lambda: self.show(TABULEIROS["enunciado"])),
             ("Impossível", lambda: self.show(TABULEIROS["impossivel"])),
+            ("Difícil", lambda: self.show(TABULEIROS["dificil"])),
             ("Limpar", lambda: self.show(TABULEIROS["vazio"])),
         )
         for text, command in actions:
