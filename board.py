@@ -27,10 +27,24 @@ SUDOKU_IMPOSSIVEL: Board = [
 
 SUDOKU_VAZIO: Board = [[0] * SIZE for _ in range(SIZE)]
 
+# "Sudoku mais difícil do mundo" (Arto Inkala, 2012): 21 pistas, solução única.
+SUDOKU_DIFICIL: Board = [
+    [8, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 3, 6, 0, 0, 0, 0, 0],
+    [0, 7, 0, 0, 9, 0, 2, 0, 0],
+    [0, 5, 0, 0, 0, 7, 0, 0, 0],
+    [0, 0, 0, 0, 4, 5, 7, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 3, 0],
+    [0, 0, 1, 0, 0, 0, 0, 6, 8],
+    [0, 0, 8, 5, 0, 0, 0, 1, 0],
+    [0, 9, 0, 0, 0, 0, 4, 0, 0],
+]
+
 TABULEIROS: dict[str, Board] = {
     "enunciado": SUDOKU_ENUNCIADO,
     "impossivel": SUDOKU_IMPOSSIVEL,
     "vazio": SUDOKU_VAZIO,
+    "dificil": SUDOKU_DIFICIL,
 }
 
 def validate_board(board: Board) -> None:

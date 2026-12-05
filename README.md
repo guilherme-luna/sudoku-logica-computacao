@@ -31,6 +31,7 @@ Requer Python 3.10 ou superior.
     python main.py --cli                # terminal, Sudoku do enunciado
     python main.py --cli -t impossivel  # caso UNSAT
     python main.py --cli -t vazio       # várias soluções
+    python main.py --cli -t dificil     # sudoku "mais difícil do mundo" (Inkala, 2012)
 
 ## Estrutura
 
