@@ -71,6 +71,8 @@ def restricoes(frame: tk.Frame) -> None:
     label(frame, f"Total: {total:,} cláusulas".replace(",", "."), TEXT, fg="#1565c0")
     label(frame, "Exemplo (célula 1,1 não tem 1 e 2 ao mesmo tempo):")
     label(frame, clause_text(cells[1]), MONO, fg="#1565c0")
+    label(frame, "Parte dessas cláusulas é redundante (o mínimo seria 8.829 + pistas), "
+                 "mas ajuda o solver: no sudoku do Inkala, 14 conflitos contra 187 da versão mínima.")
 
 
 def resolucao(frame: tk.Frame) -> None:
