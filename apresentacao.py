@@ -13,7 +13,7 @@ from sudoku_model import (
     row_constraints,
 )
 
-EQUIPE: list[str] = []  # preencher com os nomes da equipe
+EQUIPE: list[str] = ["Guilherme Cardoso", "Guilherme Marques", "Kauã Lima"]
 
 TITLE = ("Helvetica", 22, "bold")
 TEXT = ("Helvetica", 13)
