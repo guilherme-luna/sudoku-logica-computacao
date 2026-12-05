@@ -3,7 +3,7 @@ import tkinter as tk
 from itertools import product
 
 from board import BOX, INDICES, SUDOKU_ENUNCIADO, TABULEIROS, Board
-from solver import has_unique_solution, solve
+from solver import format_stats, solve
 
 CLUE_COLOR = "black"
 SOLVED_COLOR = "#1565c0"
@@ -45,8 +45,6 @@ class SudokuApp:
         self.status = tk.StringVar()
         tk.Label(root, textvariable=self.status, wraplength=360).pack(pady=10)
 
-        self.clues: Board = []
-        self.solved = False
         self.show(SUDOKU_ENUNCIADO)
 
     @staticmethod
@@ -54,13 +52,11 @@ class SudokuApp:
         return text == "" or (len(text) == 1 and text in "123456789")
 
     def show(self, board: Board, clues: Board | None = None) -> None:
-        self.clues = clues or board
-        self.solved = clues is not None
         for (row, col), entry in self.cells.items():
             entry.delete(0, "end")
             if board[row][col]:
                 entry.insert(0, str(board[row][col]))
-            is_clue = self.clues[row][col] or not self.solved
+            is_clue = clues is None or clues[row][col]
             entry.config(fg=CLUE_COLOR if is_clue else SOLVED_COLOR)
         self.status.set("")
 
@@ -70,18 +66,13 @@ class SudokuApp:
     def on_solve(self) -> None:
         board = self.read()
         try:
-            solution = solve(board)
-            if solution is None:
-                self.status.set("Sem solução (UNSAT).")
-                return
-            if self.solved and board == solution:
-                return  # tabuleiro já resolvido e sem edições
-            unique = has_unique_solution(board)
+            result = solve(board)
         except ValueError as error:
             self.status.set(f"Entrada inválida: {error}")
             return
-        self.show(solution, clues=board)
-        self.status.set("Solução única." if unique else "Há múltiplas soluções; esta é uma delas.")
+        if result.solution is not None:
+            self.show(result.solution, clues=board)
+        self.status.set(format_stats(result))
 
 
 def run() -> None:
