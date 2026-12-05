@@ -1,26 +1,22 @@
 import argparse
 
 from board import TABULEIROS, Board, format_board
-from solver import has_unique_solution, solve
+from solver import format_stats, solve
 
 
 def run_cli(board: Board) -> None:
     try:
-        print("Tabuleiro inicial:")
-        solution = solve(board)
+        result = solve(board)
     except ValueError as error:
         print(f"Entrada inválida: {error}")
         return
 
+    print("Tabuleiro inicial:")
     print(format_board(board))
-    if solution is None:
-        print("\nO tabuleiro não possui solução (UNSAT).")
-        return
-
-    print("\nSolução:")
-    print(format_board(solution))
-    unique = has_unique_solution(board)
-    print(f"\nA solução é {'única' if unique else 'múltipla'}.")
+    if result.solution is not None:
+        print("\nSolução:")
+        print(format_board(result.solution))
+    print(f"\n{format_stats(result)}")
 
 
 def main() -> None:
