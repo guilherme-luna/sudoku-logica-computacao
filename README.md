@@ -28,6 +28,7 @@ Requer Python 3.10 ou superior.
     .venv\Scripts\activate              # Windows
     pip install -r requirements.txt
     python main.py                      # janela gráfica
+    python main.py --apresentacao       # apresentação passo a passo
     python main.py --cli                # terminal, Sudoku do enunciado
     python main.py --cli -t impossivel  # caso UNSAT
     python main.py --cli -t vazio       # várias soluções
@@ -41,6 +42,7 @@ Requer Python 3.10 ou superior.
 | `sudoku_model.py` | Variáveis proposicionais e restrições em CNF  |
 | `solver.py` | Glucose4, decodificação, verificação da solução e teste de unicidade |
 | `gui.py`    | Janela gráfica (Tkinter)                      |
+| `apresentacao.py` | Apresentação: variáveis, restrições e resolução ao vivo |
 | `main.py`   | Execução                                      |
 
 ## Modelagem
