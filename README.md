@@ -1,6 +1,7 @@
-# Sudoku em Lógica para Computação
+# Sudoku via SAT
 
-Atividade de Lógica para Computação (Prof. Alexandre Arruda): modelagem em lógica proposicional que resolve qualquer sudoku com um solver SAT ([python-sat](https://pysathq.github.io/)).
+Atividade de Lógica para Computação (Prof. Alexandre Arruda): resolve Sudoku
+9x9 reduzindo o problema à Forma Normal Conjuntiva e usando o Glucose4.
 
 ## Sudoku de entrada
 
@@ -17,3 +18,36 @@ Atividade de Lógica para Computação (Prof. Alexandre Arruda): modelagem em l�
 . . . | 4 1 9 | . . 5
 . . . | . 8 . | . 7 9
 ```
+
+## Como executar
+
+Requer Python 3.10 ou superior.
+
+    python -m venv .venv
+    source .venv/bin/activate           # Linux/macOS
+    .venv\Scripts\activate              # Windows
+    pip install -r requirements.txt
+    python main.py                      # janela gráfica
+    python main.py --cli                # terminal, Sudoku do enunciado
+    python main.py --cli -t impossivel  # caso UNSAT
+    python main.py --cli -t vazio       # várias soluções
+
+## Estrutura
+
+| Arquivo     | Responsabilidade                              |
+|-------------|-----------------------------------------------|
+| `board.py`  | Tabuleiro de entrada, validação e impressão   |
+| `sudoku_model.py` | Variáveis proposicionais e restrições em CNF  |
+| `solver.py` | Glucose4, decodificação, verificação da solução e teste de unicidade |
+| `gui.py`    | Janela gráfica (Tkinter)                      |
+| `main.py`   | Execução                                      |
+
+## Modelagem
+
+729 variáveis. Cada célula, linha, coluna e quadrante usa a restrição
+"exatamente um". Com as 30 pistas do enunciado, são 12.018 cláusulas.
+A janela gráfica e o modo `--cli` mostram esses números e o tempo do solver.
+
+## Vídeo
+
+Link: (adicionar)
