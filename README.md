@@ -31,6 +31,7 @@ Requer Python 3.10 ou superior.
     pip install -r requirements.txt
     python main.py                      # janela gráfica
     python main.py --apresentacao       # apresentação passo a passo
+    python main.py --web                # página web em http://127.0.0.1:8000
     python main.py --cli                # terminal, Sudoku do enunciado
     python main.py --cli -t impossivel  # caso UNSAT
     python main.py --cli -t vazio       # várias soluções
@@ -45,6 +46,7 @@ Requer Python 3.10 ou superior.
 | `solver.py` | Glucose4, decodificação, verificação da solução e teste de unicidade |
 | `gui.py`    | Janela gráfica (Tkinter)                      |
 | `apresentacao.py` | Apresentação: variáveis, restrições e resolução ao vivo |
+| `web.py` + `static/` | Página web (FastAPI): mesma resolução no navegador |
 | `main.py`   | Execução                                      |
 
 ## Modelagem
