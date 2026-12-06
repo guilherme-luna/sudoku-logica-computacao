@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku via SAT · Glucose4</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <main class="layout">
+      <section class="panel board-panel" aria-label="Tabuleiro de Sudoku">
+        <div class="panel-header">
+          <div>
+            <h2>Tabuleiro 9×9</h2>
+            <p class="panel-hint">Digite números de 1 a 9 ou escolha um caso de teste abaixo.</p>
+          </div>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Tabuleiros predefinidos">
+          <button type="button" class="btn btn-preset is-active" data-preset="enunciado">Enunciado</button>
+          <button type="button" class="btn btn-preset" data-preset="dificil">Difícil (Inkala)</button>
+          <button type="button" class="btn btn-preset" data-preset="impossivel">Impossível</button>
+          <button type="button" class="btn btn-preset" data-preset="vazio">Limpar</button>
+        </div>
+
+        <div class="grid-wrapper">
+          <div id="sudoku-grid" class="sudoku-grid" role="grid" aria-label="Grade Sudoku 9 por 9"></div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="btn-solve" class="btn btn-primary">
+            <span class="btn-icon" aria-hidden="true">▶</span>
+            Resolver com SAT
+          </button>
+          <button type="button" id="btn-clear-solution" class="btn btn-secondary">
+            Limpar solução
+          </button>
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-clue"></span> Pistas iniciais</span>
+          <span class="legend-item"><span class="dot dot-solved"></span> Valores deduzidos pelo solver</span>
+        </div>
+
+        <div id="status-card" class="status-card is-idle" aria-live="polite">
+          <div class="status-top">
+            <span id="status-badge" class="status-badge">Aguardando</span>
+            <span id="status-message" class="status-message">
+              Clique em <strong>Resolver com SAT</strong> para gerar a fórmula CNF e consultar o Glucose4.
+            </span>
+          </div>
+          <div id="metrics-row" class="metrics-row" hidden>
+            <div class="metric">
+              <span class="metric-label">Variáveis</span>
+              <span id="metric-vars" class="metric-value">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Cláusulas</span>
+              <span id="metric-clauses" class="metric-value">—</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Tempo do Solver</span>
+              <span id="metric-ms" class="metric-value">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Lógica para Computação · Prof. Alexandre Arruda</span>
+      <span> Equipe: Guilherme Cardoso, Guilherme Marques e Kauã Lima</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
