@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--cli", action="store_true", help="roda só no terminal")
     parser.add_argument("--apresentacao", action="store_true",
                         help="abre a apresentação passo a passo")
+    parser.add_argument("--web", action="store_true", help="inicia a interface web")
     parser.add_argument("-t", "--tabuleiro", choices=TABULEIROS, default="enunciado",
                         help="tabuleiro usado no modo --cli")
     args = parser.parse_args()
@@ -32,6 +33,9 @@ def main() -> None:
         run_cli(TABULEIROS[args.tabuleiro])
     elif args.apresentacao:
         from apresentacao import run
+        run()
+    elif args.web:
+        from web import run
         run()
     else:
         from gui import run
