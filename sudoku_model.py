@@ -5,6 +5,7 @@ from board import BOX, INDICES, POSITIONS, VALUES, Board
 Clause = list[int]
 CNF = list[Clause]
 
+
 def global_to_local(row: int, col: int) -> tuple[int, int, int, int]:
     quadrant_i, matrix_i = divmod(row, BOX)
     quadrant_j, matrix_j = divmod(col, BOX)
@@ -17,6 +18,7 @@ def local_to_global(
     row = (quadrant_i - 1) * BOX + (matrix_i - 1)
     col = (quadrant_j - 1) * BOX + (matrix_j - 1)
     return row, col
+
 
 def proposition(
     value: int, matrix_i: int, matrix_j: int, quadrant_i: int, quadrant_j: int
@@ -43,6 +45,7 @@ def literal(value: int, row: int, col: int) -> int:
     qi, qj, mi, mj = global_to_local(row, col)
     return mapping_to_int[proposition(value, mi, mj, qi, qj)]
 
+
 def at_least_one(literals: list[int]) -> CNF:
     return [list(literals)]
 
@@ -64,7 +67,6 @@ def cell_constraints() -> CNF:
 
 
 def row_constraints() -> CNF:
-
     return [
         clause
         for row, value in product(INDICES, VALUES)

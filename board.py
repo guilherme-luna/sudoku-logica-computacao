@@ -47,32 +47,24 @@ TABULEIROS: dict[str, Board] = {
     "dificil": SUDOKU_DIFICIL,
 }
 
+
 def validate_board(board: Board) -> None:
-    if not isinstance(board, list) or len(board) != SIZE:
-        raise ValueError("O tabuleiro deve ter exatamente 9 linhas.")
+    if len(board) != SIZE or any(len(line) != SIZE for line in board):
+        raise ValueError("O tabuleiro deve ser 9x9.")
 
-    for r, line in enumerate(board, start=1):
-        if not isinstance(line, list) or len(line) != SIZE:
-            raise ValueError(f"A linha {r} deve ter exatamente 9 valores.")
-        for c, value in enumerate(line, start=1):
-            # type() em vez de isinstance(): True/False não são aceitos.
-            if type(value) is not int or not 0 <= value <= SIZE:
-                raise ValueError(f"Valor inválido em ({r}, {c}): {value!r}")
-
-    seen: set[tuple[str, int | tuple[int, int], int]] = set()
+    seen = set()
     for row, col in product(INDICES, INDICES):
         value = board[row][col]
+        # type() em vez de isinstance(): True/False não são aceitos.
+        if type(value) is not int or not 0 <= value <= SIZE:
+            raise ValueError(f"Valor inválido em ({row + 1}, {col + 1}): {value!r}")
         if value == 0:
             continue
-        units = (
-            ("linha", row, row + 1),
-            ("coluna", col, col + 1),
-            ("quadrante", (row // BOX, col // BOX), (row // BOX + 1, col // BOX + 1)),
-        )
-        for kind, key, label in units:
-            if (kind, key, value) in seen:
-                raise ValueError(f"Número {value} repetido: {kind} {label}.")
-            seen.add((kind, key, value))
+        for unit in (("na linha", row), ("na coluna", col), ("no quadrante", row // BOX, col // BOX)):
+            if (unit, value) in seen:
+                raise ValueError(f"Número {value} repetido {unit[0]} da célula ({row + 1}, {col + 1}).")
+            seen.add((unit, value))
+
 
 def format_board(board: Board) -> str:
     separator = "+-------+-------+-------+"
